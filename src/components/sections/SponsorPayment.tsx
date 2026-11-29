@@ -64,24 +64,33 @@ export function SponsorPayment({ packages, wallet, qrCode, emailReady, contactEm
     }
   }
 
+  const visiblePackages = packages.filter((item) => emailReady || airtableEmbed || item.payable);
   const packageSelect = (
-    <label>{airtableEmbed ? "Sponsorship package (shows the amount to send)" : "Sponsorship package"}
-      <select value={packageId} onChange={(change) => setPackageId(change.target.value)} required={!airtableEmbed}>
-        <option value="">Choose a package</option>
-        {packages.filter((item) => emailReady || airtableEmbed || item.payable).map((item) => <option key={item.id} value={item.id}>{item.name} ({item.price}) · {item.spots}</option>)}
-      </select>
-    </label>
+    <div className="pay-packages" role="radiogroup" aria-label="Sponsorship package">
+      {visiblePackages.map((item) => (
+        <button key={item.id} type="button" role="radio" aria-checked={item.id === packageId} onClick={() => setPackageId(item.id)}>
+          <span>{item.name}</span>
+          <strong>{item.price}</strong>
+          <span>{item.spots}</span>
+        </button>
+      ))}
+    </div>
   );
 
   const paymentDetails = (selected ? selected.payable : Boolean(airtableEmbed)) && (
-    <div>
-      <h2>1. Send {selected?.price ?? "your package amount"} in USDC</h2>
-      <p className="pay-warning"><strong>Send only USDC on the Base network.</strong> Other coins or networks can be lost for good. Make sure we receive the full {selected?.price ?? "package price"}; fees must not come out of it. Crypto payments can’t be reversed.</p>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="pay-qr" src={qrCode} alt="QR code for the Flat Hack 605 USDC receiving address on Base" width={256} height={256} />
-      <p>The QR code holds the address only, so choose <strong>USDC</strong> and <strong>Base</strong> in your wallet. Check that the address matches before you send.</p>
-      <code className="pay-address">{wallet}</code>
-      <button type="button" className="button button-light" onClick={copyAddress}>{copied ? "Address copied" : "Copy address"}</button>
+    <div className="pay-panel">
+      <div>
+        <h2>1. Send {selected?.price ?? "USDC"} on Base</h2>
+        <p className="pay-warning"><strong>Send only USDC on the Base network.</strong> Other coins or networks can be lost for good. {selected ? <>Make sure we receive the full {selected.price}; fees must not come out of it.</> : <>Choose a package above so you send the right amount.</>} Crypto payments can’t be reversed.</p>
+        <p className="pay-meta"><span>USDC</span><span>Base</span>{selected && <span>{selected.price}</span>}</p>
+      </div>
+      <div className="pay-receive">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="pay-qr" src={qrCode} alt="QR code for the Flat Hack 605 USDC receiving address on Base" width={256} height={256} />
+        <p>The QR code holds the address only. In your wallet, choose <strong>USDC</strong> and <strong>Base</strong>, then check the address matches.</p>
+        <code className="pay-address">{wallet}</code>
+        <button type="button" className="button button-light" onClick={copyAddress}>{copied ? "Address copied" : "Copy address"}</button>
+      </div>
     </div>
   );
 

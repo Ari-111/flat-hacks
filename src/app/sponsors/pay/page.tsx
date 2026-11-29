@@ -21,7 +21,7 @@ export default async function SponsorPayPage({ searchParams }: { searchParams: P
       <section className="detail-callout">
         <h2>Before you pay</h2>
         <p>Pay with the address on this page, and send us your details on the same screen. Only pay using the address shown on this page; we never send a different address by direct message. To check that a spot is still open, or to ask about deliverables and refunds, email us before paying.</p>
-        <ul aria-label="Sponsorship spots">{internationalSponsorships.map((item) => <li key={item.id}>{item.name}, {item.price}: {item.spots}</li>)}</ul>
+        <ul className="pay-spots" aria-label="Sponsorship spots">{internationalSponsorships.map((item) => <li key={item.id}><strong>{item.price}</strong><span>{item.name}</span><span>{item.spots}</span></li>)}</ul>
         {contact && <a className="text-link" href={contact}>Email {event.contactEmail} →</a>}
       </section>
       {config
