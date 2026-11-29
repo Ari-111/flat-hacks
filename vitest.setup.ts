@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
-Object.defineProperty(window, "matchMedia", {
+// Server-side tests run without a browser window.
+if (typeof window !== "undefined") Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: (query: string) => ({
     matches: false,
@@ -21,7 +22,7 @@ class IntersectionObserverMock {
   unobserve() {}
 }
 
-Object.defineProperty(window, "IntersectionObserver", {
+if (typeof window !== "undefined") Object.defineProperty(window, "IntersectionObserver", {
   writable: true,
   value: IntersectionObserverMock,
 });

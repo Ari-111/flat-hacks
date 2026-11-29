@@ -16,17 +16,17 @@ export const challengeSteps = [
 export const selectionSteps = [
   ["Applications", "Teams submit evidence of previous work, product readiness, and a credible path to the first three customers."],
   ["Shortlisting", "Organizers review technical experience, execution capability, monetization strategy, and commitment."],
-  ["Online interviews", "Shortlisted teams join a 15–20 minute interview on November 12. Both teammates should attend."],
+  ["Online interviews", "Shortlisted teams join a 15–20 minute interview on December 24. Both teammates should attend."],
   ["Six teams", "Five teams are selected from applications and one organizer wildcard completes the room."],
   ["Confirmation", "Every selected participant accepts the final rules, filming terms, safety guidance, and payment process."],
 ] as const;
 
 export const timeline = [
-  ["Nov 11 · 11:59 PM", "Applications close. Submission is an application, not automatic registration."],
-  ["Nov 12", "Shortlisted teams attend online interviews with both teammates present."],
-  ["Nov 13", "Final selection, rules acknowledgment, and technical onboarding."],
-  ["Nov 14 · 10:00 AM", "The 36-hour build, launch, sales, and livestream window begins."],
-  ["Nov 15 · 10:00 PM", "Products, demos, revenue summaries, and final submissions are due."],
+  ["Dec 23 · 11:59 PM", "Applications close. Submission is an application, not automatic registration."],
+  ["Dec 24", "Shortlisted teams attend online interviews with both teammates present."],
+  ["Dec 25", "Final selection, rules acknowledgment, and technical onboarding."],
+  ["Dec 26 · 10:00 AM", "The 36-hour build, launch, sales, and livestream window begins."],
+  ["Dec 27 · 10:00 PM", "Products, demos, revenue summaries, and final submissions are due."],
 ] as const;
 
 export const deliverables = [
@@ -36,18 +36,34 @@ export const deliverables = [
   ["Final submission", "The live link, demo link, project details, and qualifying revenue summary."],
 ] as const;
 
-export const sponsorships = [
-  ["Food partner", "₹3,000–₹5,000 or equivalent", "Food-segment recognition, website placement, and social mentions."],
-  ["Community partner", "₹2,500", "Website placement, livestream acknowledgment, and recap recognition."],
-  ["Builder partner", "₹5,000", "Developer-tool showcase, brand placement, and content features."],
-  ["Presenting partner", "₹10,000", "Headline visibility, selected dedicated reels, and opening and closing mentions."],
+export const sponsorReach = [
+  ["1.2M+ Instagram reach", "Help more people discover your brand through our Instagram audience and event content."],
+  ["36-hour livestream", "We are livestreaming the event, so your brand appears inside a continuous build, launch, and sales story."],
+  ["Videos throughout", "Lots of videos will be made during the event as teams build, launch, and sell."],
+] as const;
+
+// Open to sponsors outside India. `usd` is the minimum USDC the payment check accepts.
+export const internationalSponsorships = [
+  { id: "title", name: "Title partner", price: "$1,000", usd: 1000, spots: "1 spot", benefits: "“Presented by” credit, branding throughout the event, a dedicated reel, opening and closing segments, and your own sponsor challenge." },
+  { id: "gold", name: "Gold partner", price: "$500", usd: 500, spots: "2 spots", benefits: "Your logo on the livestream, a product segment, a dedicated reel, and a mentor session with teams." },
+  { id: "community", name: "Community partner", price: "$200", usd: 200, spots: "4 spots", benefits: "Your logo on this website, livestream mentions, and a social post." },
+] as const;
+
+export const productPartner = ["Product partner", "Credits or tools", "Teams use your product during the event, with credit when they do."] as const;
+
+export const indiaSponsorships = [
+  ["Lead partner", "₹12,000", "Full-stream mention, a dedicated Instagram reel, and an Instagram post feature."],
+  ["Partner", "₹8,000", "Mid-stream mentions and an Instagram post feature."],
+  ["Supporter", "₹4,000", "Mid-stream mentions and name credit in our post."],
+  ["Food partner", "₹5,000", "A livestream mention and an Instagram reel."],
+  ["Media partner", "Custom / in-kind", "Support livestream production or distribution, with media-partner credit during the broadcast and selected social content."],
 ] as const;
 
 export const applicationSections = [
   { title: "Team information", questions: ["What is your team name?", "What are the full names and ages of both team members?", "What is the team leader’s email address and WhatsApp number?", "Which city are you applying from?", "Share both members’ GitHub, LinkedIn, portfolio, or previous project links."] },
   { title: "Experience", questions: ["What is the most technically challenging product you have built? Explain your contribution and share evidence.", "Have you launched a product for real users or generated revenue from one?", "What are the primary technical and business skills of each team member?"] },
   { title: "Product and execution", questions: ["What software or digital product are you planning to build, complete, or monetize?", "What is its current stage: new build, prototype, working MVP, or deployed but not monetized?", "Who are your target customers, and what problem does the product solve?", "How will you acquire your first three paying customers during the event?", "What is your execution plan, and what will each teammate own?"] },
-  { title: "Commitment", questions: ["Can both members attend from November 14 at 10 AM until November 15 at 10 PM?", "Can your team deliver a deployed product, validated payment flow, and self-recorded demo?", "Do you agree to the competition, livestream, payment-verification, and participation guidelines?"] },
+  { title: "Commitment", questions: ["Can both members attend from December 26 at 10 AM until December 27 at 10 PM?", "Can your team deliver a deployed product, validated payment flow, and self-recorded demo?", "Do you agree to the competition, livestream, payment-verification, and participation guidelines?"] },
 ] as const;
 
 export const faqs = [

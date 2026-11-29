@@ -7,6 +7,7 @@ import Home from "@/app/page";
 import ApplyPage from "@/app/apply/page";
 import RulesPage from "@/app/rules/page";
 import SponsorsPage from "@/app/sponsors/page";
+import IndiaSponsorsPage from "@/app/sponsors/india/page";
 import PrivacyPage from "@/app/privacy/page";
 import { Countdown, parseManualDays, timeUntil } from "@/components/motion/Countdown";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -43,6 +44,28 @@ describe("Flat Hack 605 website", () => {
       "https://x.com/askmoneybhai",
     );
     expect(container.textContent).not.toMatch(/Flat Hack 604|Contra Labs/i);
+  });
+
+  it("shows sponsor reach, livestream, video coverage, and current packages", () => {
+    render(<SponsorsPage />);
+    const visibility = within(screen.getByRole("list", { name: "Sponsor visibility" }));
+    expect(visibility.getByRole("heading", { name: "1.2M+ Instagram reach" })).toBeInTheDocument();
+    expect(visibility.getByRole("heading", { name: "36-hour livestream" })).toBeInTheDocument();
+    expect(visibility.getByText(/lots of videos will be made during the event/i)).toBeInTheDocument();
+    ["$1,000", "$500", "$200", "Credits or tools"].forEach((amount) => {
+      expect(screen.getByRole("heading", { name: amount })).toBeInTheDocument();
+    });
+    expect(screen.getByRole("link", { name: "Pay for your sponsorship" })).toHaveAttribute("href", "/sponsors/pay");
+    expect(screen.getByRole("link", { name: /pay for gold partner/i })).toHaveAttribute("href", "/sponsors/pay?package=gold");
+    expect(document.body.textContent).not.toContain("₹12,000");
+  });
+
+  it("keeps rupee packages on the India page without a crypto payment link", () => {
+    const { container } = render(<IndiaSponsorsPage />);
+    ["₹12,000", "₹8,000", "₹4,000", "₹5,000", "Custom / in-kind"].forEach((amount) => {
+      expect(screen.getByRole("heading", { name: amount })).toBeInTheDocument();
+    });
+    expect(container.querySelector('a[href="/sponsors/pay"]')).toBeNull();
   });
 
   it("uses the approved in-page navigation hierarchy", () => {
@@ -84,7 +107,7 @@ describe("Flat Hack 605 website", () => {
     const pages = [
       [<ApplyPage key="apply" />, /apply to flat hack 605/i],
       [<RulesPage key="rules" />, /real revenue needs clear rules/i],
-      [<SponsorsPage key="sponsors" />, /help power 32 hours of building/i],
+      [<SponsorsPage key="sponsors" />, /help power 36 hours of building/i],
       [<PrivacyPage key="privacy" />, /what this website does/i],
     ] as const;
     pages.forEach(([page, heading]) => {
@@ -96,15 +119,15 @@ describe("Flat Hack 605 website", () => {
 
   it("calculates countdowns and event phases deterministically", () => {
     expect(timeUntil("", Date.now())).toBeNull();
-    expect(timeUntil("2026-11-14T10:00:00+05:30", Date.parse("2026-11-13T10:00:00+05:30"))).toEqual([1, 0, 0, 0]);
+    expect(timeUntil("2026-12-26T10:00:00+05:30", Date.parse("2026-12-25T10:00:00+05:30"))).toEqual([1, 0, 0, 0]);
     expect(parseManualDays("12")).toBe(12);
     expect(parseManualDays("")).toBeNull();
     expect(parseManualDays("-1")).toBeNull();
     expect(parseManualDays("1.5")).toBeNull();
-    expect(eventStatus(Date.parse("2026-11-09T12:00:00+05:30")).phase).toBe("applications");
-    expect(eventStatus(Date.parse("2026-11-12T12:00:00+05:30")).phase).toBe("interviews");
-    expect(eventStatus(Date.parse("2026-11-14T12:00:00+05:30")).phase).toBe("live");
-    expect(eventStatus(Date.parse("2026-11-16T12:00:00+05:30")).phase).toBe("complete");
+    expect(eventStatus(Date.parse("2026-12-21T12:00:00+05:30")).phase).toBe("applications");
+    expect(eventStatus(Date.parse("2026-12-24T12:00:00+05:30")).phase).toBe("interviews");
+    expect(eventStatus(Date.parse("2026-12-26T12:00:00+05:30")).phase).toBe("live");
+    expect(eventStatus(Date.parse("2026-12-28T12:00:00+05:30")).phase).toBe("complete");
   });
 
   it("accepts only safe configured destinations", () => {

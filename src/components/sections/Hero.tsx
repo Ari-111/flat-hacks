@@ -17,7 +17,7 @@ export function Hero() {
         <HeroVideo />
       </div>
       <div className="hero-copy max-[900px]:!w-[19rem]">
-        <p className="eyebrow">FLAT HACK 605 · NOVEMBER 14–15, 2026</p>
+        <p className="eyebrow">FLAT HACK 605 · DECEMBER 26–27, 2026</p>
         <h1 id="hero-title">Five days.<br />One intense run.</h1>
         <p className="hero-intro !max-w-[17rem] max-[900px]:!max-w-[15rem] max-[900px]:bg-[var(--canvas)] max-[900px]:[box-shadow:0_0_1rem_0.6rem_var(--canvas)] align-left">Build something real, launch it to the world, and earn your first paying customers. First to $100 in verified revenue wins.</p>
         <div className="hero-actions">

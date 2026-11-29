@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { deliverables, selectionSteps, sponsorships } from "@/content/home";
+import { deliverables, internationalSponsorships, productPartner, selectionSteps, sponsorReach } from "@/content/home";
 import { event, emailHref, externalHref } from "@/lib/site";
 
 export function EventDetails() {
@@ -57,8 +57,9 @@ export function EventDetails() {
 
       <section className="sponsors section" id="sponsors" aria-labelledby="sponsors-title">
         <div className="section-heading split-heading"><p className="section-kicker">FOUNDING PARTNERS</p><div><h2 id="sponsors-title">Help power 36 hours of building.</h2><p className="large-copy">Support meals, tools, refreshments, and the infrastructure that helps six teams reach real customers.</p></div></div>
-        <div className="sponsor-table">{sponsorships.map(([title, amount, benefits]) => <article key={title}><h3>{title}</h3><strong>{amount}</strong><p>{benefits}</p></article>)}</div>
-        <div className="sponsors__action"><p>Packages are proposed and subject to agreement. Audience size, livestream views, and commercial outcomes are not guaranteed.</p><div className="sponsors__links"><ButtonLink href={sponsor ?? "/sponsors"} target={sponsor ? "_blank" : undefined} rel={sponsor ? "noopener noreferrer" : undefined}>Become a founding sponsor</ButtonLink>{sponsorEmail && <a className="text-link" href={sponsorEmail}>Email the sponsor team →</a>}</div></div>
+        <ul className="sponsor-reach" aria-label="Sponsor visibility">{sponsorReach.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}</ul>
+        <div className="sponsor-table">{[...internationalSponsorships.map((item) => [item.name, item.price, item.benefits]), productPartner].map(([title, amount, benefits]) => <article key={title}><h3>{title}</h3><strong>{amount}</strong><p>{benefits}</p></article>)}</div>
+        <div className="sponsors__action"><p>Packages are proposed and subject to agreement. Audience size, livestream views, and commercial outcomes are not guaranteed.</p><div className="sponsors__links"><ButtonLink href={sponsor ?? "/sponsors"} target={sponsor ? "_blank" : undefined} rel={sponsor ? "noopener noreferrer" : undefined}>Become a founding sponsor</ButtonLink><a className="text-link" href="/sponsors/india">Sponsoring from India? See rupee packages →</a>{sponsorEmail && <a className="text-link" href={sponsorEmail}>Email the sponsor team →</a>}</div></div>
       </section>
     </>
   );
