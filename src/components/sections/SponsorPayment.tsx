@@ -3,7 +3,19 @@
 import { useState, type FormEvent } from "react";
 import { contactMethods, detailFields, longFields } from "@/lib/sponsorDetails";
 
-type PackageOption = { id: string; name: string; price: string };
+export type PackageOption = { id: string; name: string; price: string; spots: string; payable: boolean };
+
+type Props = {
+  packages: PackageOption[];
+  wallet: string;
+  qrCode: string;
+  /** False until the email service is set up: details then come to us by email instead of the form. */
+  emailReady: boolean;
+  contactEmail: string;
+  /** When set, this Airtable form replaces the built-in one. */
+  airtableEmbed?: string | null;
+  initialPackage?: string;
+};
 
 async function post(url: string, body: Record<string, unknown>) {
   try {
@@ -20,34 +32,27 @@ export function extractTransactionHash(value: string) {
   return value.match(/0x[0-9a-fA-F]{64}(?![0-9a-fA-F])/)?.[0] ?? value.trim();
 }
 
-export function SponsorPayment({ packages, wallet, qrCode, initialPackage = "" }: { packages: PackageOption[]; wallet: string; qrCode: string; initialPackage?: string }) {
+export function SponsorPayment({ packages, wallet, qrCode, emailReady, contactEmail, airtableEmbed = null, initialPackage = "" }: Props) {
   const [packageId, setPackageId] = useState(packages.some((item) => item.id === initialPackage) ? initialPackage : "");
   const [txHash, setTxHash] = useState("");
-  const [step, setStep] = useState<"pay" | "details" | "done">("pay");
+  const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [copied, setCopied] = useState(false);
   const selected = packages.find((item) => item.id === packageId);
 
-  async function confirmPayment(submission: FormEvent<HTMLFormElement>) {
-    submission.preventDefault();
-    setBusy(true);
-    setNotice("Checking the Base network…");
-    const result = await post("/api/sponsor/verify", { packageId, txHash: txHash.trim() });
-    setBusy(false);
-    setNotice(result.message);
-    if (result.ok) setStep("details");
-  }
-
+  // One form for both cases: with a transaction hash it confirms the payment, without one it sends the details.
   async function sendDetails(submission: FormEvent<HTMLFormElement>) {
     submission.preventDefault();
     const values = Object.fromEntries(new FormData(submission.currentTarget));
+    const paid = Boolean(selected?.payable && txHash.trim());
+    const details = { ...values, consent: values.consent === "on", packageId, ...(paid ? { txHash: txHash.trim() } : {}) };
     setBusy(true);
-    setNotice("Sending your details…");
-    const result = await post("/api/sponsor/details", { ...values, consent: values.consent === "on", packageId, txHash: txHash.trim() });
+    setNotice(paid ? "Checking the Base network…" : "Sending your details…");
+    const result = await post(paid ? "/api/sponsor/details" : "/api/sponsor/enquiry", details);
     setBusy(false);
     setNotice(result.message);
-    if (result.ok) setStep("done");
+    if (result.ok && (paid || !selected?.payable)) setDone(true);
   }
 
   async function copyAddress() {
@@ -59,52 +64,84 @@ export function SponsorPayment({ packages, wallet, qrCode, initialPackage = "" }
     }
   }
 
+  const packageSelect = (
+    <label>{airtableEmbed ? "Sponsorship package (shows the amount to send)" : "Sponsorship package"}
+      <select value={packageId} onChange={(change) => setPackageId(change.target.value)} required={!airtableEmbed}>
+        <option value="">Choose a package</option>
+        {packages.filter((item) => emailReady || airtableEmbed || item.payable).map((item) => <option key={item.id} value={item.id}>{item.name} ({item.price}) · {item.spots}</option>)}
+      </select>
+    </label>
+  );
+
+  const paymentDetails = (selected ? selected.payable : Boolean(airtableEmbed)) && (
+    <div>
+      <h2>1. Send {selected?.price ?? "your package amount"} in USDC</h2>
+      <p className="pay-warning"><strong>Send only USDC on the Base network.</strong> Other coins or networks can be lost for good. Make sure we receive the full {selected?.price ?? "package price"}; fees must not come out of it. Crypto payments can’t be reversed.</p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="pay-qr" src={qrCode} alt="QR code for the Flat Hack 605 USDC receiving address on Base" width={256} height={256} />
+      <p>The QR code holds the address only, so choose <strong>USDC</strong> and <strong>Base</strong> in your wallet. Check that the address matches before you send.</p>
+      <code className="pay-address">{wallet}</code>
+      <button type="button" className="button button-light" onClick={copyAddress}>{copied ? "Address copied" : "Copy address"}</button>
+    </div>
+  );
+
+  function detailsSection() {
+    const heading = <h2>{!selected || selected.payable ? "2. " : ""}Tell us about you</h2>;
+    if (airtableEmbed) {
+      return (
+        <div>
+          {heading}
+          <p>Fill in this form so we know who you are and how to reach you. If you’ve paid, include your transaction hash or email it to {contactEmail}.</p>
+          <iframe className="pay-airtable" src={airtableEmbed} title="Flat Hack 605 sponsor form" loading="lazy" />
+          <a className="text-link" href={airtableEmbed.replace("/embed/", "/")} target="_blank" rel="noopener noreferrer">Open the form in a new tab ↗</a>
+        </div>
+      );
+    }
+    if (!emailReady) {
+      const subject = `Sponsorship: ${selected?.name ?? ""}`;
+      const body = `Package: ${selected?.name} (${selected?.price})\nYour name:\nCompany:\nWebsite:\nPreferred contact (email, X, WhatsApp or call):\nCountry:\nTransaction hash (after paying):\n`;
+      return (
+        <div>
+          {heading}
+          <p>Email us your details and, once you’ve paid, your transaction hash.</p>
+          <a className="button button-dark" href={`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}>Email your details</a>
+        </div>
+      );
+    }
+    return (
+      <form onSubmit={sendDetails}>
+        {heading}
+        {selected?.payable && (
+          <>
+            <label>Transaction hash (add it after you pay)
+              <input value={txHash} onChange={(change) => setTxHash(extractTransactionHash(change.target.value))} placeholder="0x… or an explorer link" autoComplete="off" spellCheck={false} />
+            </label>
+            <p>Confirm within 23 hours of paying. Not paid yet? Leave this empty to send your details now.</p>
+          </>
+        )}
+        {detailFields.map((field) => (
+          <label key={field.name}>{field.label}{field.required ? "" : " (optional)"}
+            <input name={field.name} type={field.name === "email" ? "email" : "text"} required={field.required} maxLength={field.max} />
+          </label>
+        ))}
+        <label>Preferred contact method
+          <select name="contactMethod" required defaultValue="Email">{contactMethods.map((method) => <option key={method}>{method}</option>)}</select>
+        </label>
+        {longFields.map((field) => <label key={field.name}>{field.label} (optional)<textarea name={field.name} maxLength={field.max} /></label>)}
+        <label className="pay-check"><input type="checkbox" name="consent" required /><span>You may contact me about this sponsorship. I’ve read the <a href="/privacy">privacy notice</a>.</span></label>
+        <button className="button button-dark" disabled={busy}>{busy ? "Sending…" : selected?.payable && txHash ? "Confirm my payment and send" : "Send my details"}</button>
+      </form>
+    );
+  }
+
   return (
     <section className="sponsor-pay">
-      {step === "pay" && (
-        <form onSubmit={confirmPayment}>
-          <label>Sponsorship package
-            <select value={packageId} onChange={(change) => setPackageId(change.target.value)} required>
-              <option value="">Choose a package</option>
-              {packages.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.price})</option>)}
-            </select>
-          </label>
-          {selected && (
-            <>
-              <div>
-                <h2>Send {selected.price} in USDC</h2>
-                <p className="pay-warning"><strong>Send only USDC on the Base network.</strong> Other coins or networks can be lost for good. Make sure we receive the full {selected.price}; fees must not come out of it. Crypto payments can’t be reversed.</p>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="pay-qr" src={qrCode} alt="QR code for the Flat Hack 605 USDC receiving address on Base" width={256} height={256} />
-                <p>The QR code holds the address only, so choose <strong>USDC</strong> and <strong>Base</strong> in your wallet. Check that the address matches before you send.</p>
-                <code className="pay-address">{wallet}</code>
-                <button type="button" className="button button-light" onClick={copyAddress}>{copied ? "Address copied" : "Copy address"}</button>
-              </div>
-              <label>Transaction hash, from your wallet after you send
-                <input value={txHash} onChange={(change) => setTxHash(extractTransactionHash(change.target.value))} required placeholder="0x… or an explorer link" autoComplete="off" spellCheck={false} />
-              </label>
-              <p>Confirm within 23 hours of paying. Keep your transaction hash.</p>
-              <button className="button button-dark" disabled={busy}>{busy ? "Checking…" : "Confirm my payment"}</button>
-            </>
-          )}
-        </form>
-      )}
-      {step === "details" && (
-        <form onSubmit={sendDetails}>
-          <h2>Payment found. Tell us about you.</h2>
-          <p>Submit this form so we know who paid. Your confirmation email is sent after you submit it.</p>
-          {detailFields.map((field) => (
-            <label key={field.name}>{field.label}{field.required ? "" : " (optional)"}
-              <input name={field.name} type={field.name === "email" ? "email" : "text"} required={field.required} maxLength={field.max} />
-            </label>
-          ))}
-          <label>Preferred contact method
-            <select name="contactMethod" required defaultValue="Email">{contactMethods.map((method) => <option key={method}>{method}</option>)}</select>
-          </label>
-          {longFields.map((field) => <label key={field.name}>{field.label} (optional)<textarea name={field.name} maxLength={field.max} /></label>)}
-          <label className="pay-check"><input type="checkbox" name="consent" required /><span>You may contact me about this sponsorship. I’ve read the <a href="/privacy">privacy notice</a>.</span></label>
-          <button className="button button-dark" disabled={busy}>{busy ? "Sending…" : "Send my details"}</button>
-        </form>
+      <div className="pay-choose">{packageSelect}</div>
+      {(selected || airtableEmbed) && !done && (
+        <>
+          {paymentDetails}
+          {detailsSection()}
+        </>
       )}
       <p role="status">{notice}</p>
     </section>

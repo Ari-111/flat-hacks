@@ -1670,7 +1670,9 @@ footer {
 .sponsor-detail-grid article:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .sponsor-detail-grid h2 { font-size: clamp(2rem, 3vw, 3.4rem); }
 .sponsor-pay { max-width: 52rem !important; }
-.sponsor-pay form { display: grid; gap: 1.2rem; }
+.sponsor-pay form, .pay-choose { display: grid; gap: 1.2rem; }
+.sponsor-pay > div, .sponsor-pay > form { margin-bottom: 3rem; }
+.pay-airtable { width: 100%; height: 56rem; border: 1px solid var(--line); background: #fff; }
 .sponsor-pay label { display: grid; gap: .4rem; line-height: 1.4; }
 .sponsor-pay input, .sponsor-pay select, .sponsor-pay textarea { width: 100%; padding: .85rem; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); font: inherit; }
 .sponsor-pay textarea { min-height: 7rem; resize: vertical; }

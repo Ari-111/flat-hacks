@@ -1,14 +1,17 @@
 // Server-only helpers for the sponsor payment flow. Do not import from client components.
 import { isWalletAddress } from "@/lib/payments";
-import { emailHref, event } from "@/lib/site";
+import { event } from "@/lib/site";
+
+// Public values, so they live in the code. The Resend API key is secret and only ever comes from the environment.
+const RECEIVING_ADDRESS = "0xB6823537062dB25c8edb147BfcA2c4df48281934"; // USDC on Base
+const SENDER = "Flat Hack 605 <sponsors@flathack.space>";
 
 export function sponsorConfig() {
-  const wallet = process.env.SPONSOR_WALLET_ADDRESS?.trim() ?? "";
+  const wallet = process.env.SPONSOR_WALLET_ADDRESS?.trim() || RECEIVING_ADDRESS;
+  if (!isWalletAddress(wallet)) return null;
   const resendKey = process.env.RESEND_API_KEY?.trim() ?? "";
-  const from = process.env.SPONSOR_FROM_EMAIL?.trim() ?? "";
-  // The address is only shown when the whole flow works, so nobody can pay and then get stuck.
-  if (!isWalletAddress(wallet) || !resendKey || !from || !emailHref(event.contactEmail)) return null;
-  return { wallet, resendKey, from, inbox: event.contactEmail, rpcUrl: process.env.BASE_RPC_URL || "https://mainnet.base.org" };
+  const from = process.env.SPONSOR_FROM_EMAIL?.trim() || SENDER;
+  return { wallet, resendKey, from, emailReady: Boolean(resendKey), inbox: event.contactEmail, rpcUrl: process.env.BASE_RPC_URL || "https://mainnet.base.org" };
 }
 
 // Best-effort limit. It is held in memory, so each server instance counts separately.

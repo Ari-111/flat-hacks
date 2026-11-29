@@ -31,7 +31,9 @@ export const event = {
   sponsorUrl: process.env.NEXT_PUBLIC_SPONSOR_URL ?? "",
   sponsorEmail: process.env.NEXT_PUBLIC_SPONSOR_EMAIL ?? "",
   livestreamUrl: process.env.NEXT_PUBLIC_LIVESTREAM_URL ?? "",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "flathacks605@gmail.com",
+  contactEmail: "flathacks605@gmail.com",
+  // Paste the share link of the Airtable sponsor form here to show it on /sponsors/pay.
+  airtableSponsorForm: "https://airtable.com/appcAEcGTbgpsReKA/pagrxgQ1mazMxZtom/form" as string,
   socials: {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/moneybhai.hq/",
     x: process.env.NEXT_PUBLIC_X_URL || "https://x.com/askmoneybhai",
@@ -48,6 +50,16 @@ export function externalHref(url: string): string | null {
   } catch {
     return null;
   }
+}
+
+// Turns an Airtable form share link into its embeddable address. Anything not on airtable.com is rejected.
+export function airtableEmbedUrl(url: string): string | null {
+  const safe = externalHref(url);
+  if (!safe) return null;
+  const parsed = new URL(safe);
+  if (parsed.hostname !== "airtable.com") return null;
+  if (!parsed.pathname.startsWith("/embed/")) parsed.pathname = `/embed${parsed.pathname}`;
+  return parsed.toString();
 }
 
 export function emailHref(email: string): string | null {

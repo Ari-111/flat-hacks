@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { POST as verify } from "@/app/api/sponsor/verify/route";
+import { POST as enquire } from "@/app/api/sponsor/enquiry/route";
 import { POST as submit } from "@/app/api/sponsor/details/route";
 import { extractTransactionHash } from "@/components/sections/SponsorPayment";
 import { checkUsdcPayment, USDC_BASE_CONTRACT } from "@/lib/payments";
@@ -93,9 +93,30 @@ describe("transaction input", () => {
 
 describe("sponsor API", () => {
   it("holds the payment to the chosen package price", async () => {
-    mockServices({ usdc: 500 });
-    expect((await verify(request({ packageId: "gold", txHash }))).status).toBe(200);
-    expect((await verify(request({ packageId: "title", txHash }))).status).toBe(422);
+    const emails = mockServices({ usdc: 500 });
+    expect((await submit(request({ ...details, packageId: "title" }))).status).toBe(422);
+    expect(emails).toHaveLength(0);
+  });
+
+  it("sends details to the organizers only, before any payment", async () => {
+    const emails = mockServices();
+    expect((await enquire(request({ ...details, txHash: undefined }))).status).toBe(200);
+    expect(emails).toHaveLength(1);
+    expect(emails[0].body.to).toEqual(["flathacks605@gmail.com"]);
+    expect(emails[0].body.text).toContain("NOT a payment confirmation");
+    expect(emails[0].key).toMatch(/^sponsor-enquiry\/[0-9a-f]{64}$/);
+  });
+
+  it("accepts product partners, and rejects unknown packages and outside requests", async () => {
+    mockServices();
+    expect((await enquire(request({ ...details, packageId: "product" }))).status).toBe(200);
+    expect((await enquire(request({ ...details, packageId: "free" }))).status).toBe(400);
+    expect((await enquire(request(details, "https://attacker.example"))).status).toBe(403);
+  });
+
+  it("does not claim details were received when the email fails", async () => {
+    mockServices({}, () => Response.json({}, { status: 500 }));
+    expect((await enquire(request(details))).status).toBe(502);
   });
 
   it("blocks requests from other websites", async () => {
@@ -137,9 +158,10 @@ describe("sponsor API", () => {
     expect((await submit(request({ ...details, consent: false }))).status).toBe(400);
   });
 
-  it("stays closed until payments and email are fully configured", async () => {
+  it("keeps the form and confirmation closed without an email key", async () => {
     vi.stubEnv("RESEND_API_KEY", "");
     mockServices();
-    expect((await verify(request({ packageId: "gold", txHash }))).status).toBe(503);
+    expect((await enquire(request(details))).status).toBe(503);
+    expect((await submit(request(details))).status).toBe(503);
   });
 });

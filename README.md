@@ -30,7 +30,8 @@ pnpm build
 ```
 
 Confirmed dates and competition facts live in `src/lib/site.ts`. Application,
-sponsor, livestream, contact, and social destinations remain environment-driven.
+sponsor, livestream, and social destinations remain environment-driven. The public
+contact email is set in `src/lib/site.ts`.
 The full address, exact GPU model, registration fee, and final payment policy stay
 unpublished until confirmed.
 
@@ -38,11 +39,15 @@ unpublished until confirmed.
 
 - `/sponsors`: international packages in US dollars.
 - `/sponsors/india`: rupee packages, arranged by email.
-- `/sponsors/pay`: USDC on Base payment, followed by the sponsor form.
+- `/sponsors/pay`: USDC on Base payment details with the Airtable sponsor form below.
+  The form link is `airtableSponsorForm` in `src/lib/site.ts`. Payments are checked by
+  hand while the Airtable form is in use. Clearing the link restores the built-in form,
+  described below (update the privacy notice if you do).
 
-The payment page stays closed until `SPONSOR_WALLET_ADDRESS`, `RESEND_API_KEY`, and
-`SPONSOR_FROM_EMAIL` are set (see `.env.example`). `SPONSOR_FROM_EMAIL` must use a
-domain verified in Resend. Never add wallet private keys, recovery phrases, or exchange
+The receiving address and sender are set in `src/lib/sponsorServer.ts`. Set
+`RESEND_API_KEY` to turn on the form and emails. Without it, the page still shows the
+payment address and asks sponsors to send their details by email. Package spots are set
+in `src/content/home.ts`; update them when one is sold. Never add wallet private keys, recovery phrases, or exchange
 API keys: payments are checked from public chain data.
 
 Limits to know about:
@@ -52,5 +57,5 @@ Limits to know about:
   form made the payment before delivering anything.
 - Package spot limits are not enforced by the site.
 - Rate limiting is held in memory for each server instance.
-- There is no database: the organizer email is the record of a submission. A payer who
-  never submits the form generates no email, so check the wallet too.
+- There is no database: the organizer email is the record of a submission. A sponsor who pays but never confirms
+  generates no payment email, so check the wallet too.

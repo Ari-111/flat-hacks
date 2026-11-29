@@ -5,6 +5,7 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "connect-src 'self'",
   "font-src 'self' data:",
+  "frame-src https://airtable.com",
   "form-action 'self'",
   "frame-ancestors 'none'",
   "img-src 'self' data: blob:",

@@ -5,14 +5,14 @@ import { detailFields, longFields, parseDetails } from "@/lib/sponsorDetails";
 
 export async function POST(request: Request) {
   const config = sponsorConfig();
-  if (!config) return reply(503, "Online payment is not available yet.");
+  if (!config?.emailReady) return reply(503, "Automatic confirmation is not available yet. Please email us your transaction hash.");
 
   const read = await readRequest(request);
   if ("error" in read) return read.error;
 
   const { txHash, packageId } = read.body;
   const selected = internationalSponsorships.find((item) => item.id === packageId);
-  if (!selected || !isTransactionHash(txHash)) return reply(400, "Confirm your payment first.");
+  if (!selected || !isTransactionHash(txHash)) return reply(400, "Enter the full transaction hash. It starts with 0x and has 66 characters.");
 
   const parsed = parseDetails(read.body);
   if ("error" in parsed) return reply(400, parsed.error);

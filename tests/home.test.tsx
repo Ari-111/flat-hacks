@@ -11,7 +11,8 @@ import IndiaSponsorsPage from "@/app/sponsors/india/page";
 import PrivacyPage from "@/app/privacy/page";
 import { Countdown, parseManualDays, timeUntil } from "@/components/motion/Countdown";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { emailHref, eventStatus, externalHref, pageMetadata } from "@/lib/site";
+import { SponsorPayment } from "@/components/sections/SponsorPayment";
+import { airtableEmbedUrl, emailHref, eventStatus, externalHref, pageMetadata } from "@/lib/site";
 import nextConfig from "../next.config";
 
 vi.mock("next/image", () => ({
@@ -66,6 +67,31 @@ describe("Flat Hack 605 website", () => {
       expect(screen.getByRole("heading", { name: amount })).toBeInTheDocument();
     });
     expect(container.querySelector('a[href="/sponsors/pay"]')).toBeNull();
+  });
+
+  it("shows the payment details and the sponsor form on the same screen", () => {
+    const props = { packages: [{ id: "gold", name: "Gold partner", price: "$500", spots: "2 spots", payable: true }], wallet: "0xB6823537062dB25c8edb147BfcA2c4df48281934", qrCode: "data:image/svg+xml;base64,", contactEmail: "team@example.com", initialPackage: "gold" };
+    const view = render(<SponsorPayment {...props} emailReady />);
+    expect(screen.getByRole("img", { name: /usdc receiving address/i })).toBeInTheDocument();
+    expect(screen.getByText(props.wallet)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send my details" })).toBeInTheDocument();
+    view.unmount();
+
+    render(<SponsorPayment {...props} emailReady={false} airtableEmbed="https://airtable.com/embed/appTest/shrTest" />);
+    expect(screen.getByText(props.wallet)).toBeInTheDocument();
+    expect(screen.getByTitle("Flat Hack 605 sponsor form")).toHaveAttribute("src", "https://airtable.com/embed/appTest/shrTest");
+  });
+
+  it("opens with both the wallet and the Airtable form, before a package is chosen", () => {
+    render(<SponsorPayment packages={[{ id: "gold", name: "Gold partner", price: "$500", spots: "2 spots", payable: true }]} wallet="0xB6823537062dB25c8edb147BfcA2c4df48281934" qrCode="data:image/svg+xml;base64," contactEmail="team@example.com" emailReady={false} airtableEmbed="https://airtable.com/embed/appTest/pagTest/form" />);
+    expect(screen.getByRole("img", { name: /usdc receiving address/i })).toBeInTheDocument();
+    expect(screen.getByTitle("Flat Hack 605 sponsor form")).toBeInTheDocument();
+  });
+
+  it("embeds only genuine Airtable forms", () => {
+    expect(airtableEmbedUrl("https://airtable.com/appTest/shrTest")).toBe("https://airtable.com/embed/appTest/shrTest");
+    expect(airtableEmbedUrl("https://airtable.com.evil.example/shrTest")).toBeNull();
+    expect(airtableEmbedUrl("")).toBeNull();
   });
 
   it("uses the approved in-page navigation hierarchy", () => {
