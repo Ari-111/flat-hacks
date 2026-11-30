@@ -7,7 +7,7 @@ export function Schedule() {
       <Reveal className="schedule-grid">
         <div className="schedule-sticky">
           <p className="section-kicker">THE CLOCK STARTS BEFORE THE EVENT</p>
-          <h2 id="schedule-title">Five dates.<br />One intense run.</h2>
+          <h2 id="schedule-title">The clock<br />starts early.</h2>
           <p>Applications, interviews, onboarding, and the official competition window all use India Standard Time.</p>
         </div>
         <ol className="timeline">

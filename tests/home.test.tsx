@@ -28,7 +28,7 @@ describe("Flat Hack 605 website", () => {
   it("renders the revenue-focused homepage and real workspace proof", () => {
     const { container } = render(<Home />);
 
-    expect(screen.getByRole("heading", { level: 1, name: /five days.*one intense run/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /36 hours.*one flat/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /can you make something people will pay for/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /first to.*\$100 wins/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /experienced builders.*two people per team/i })).toBeInTheDocument();
