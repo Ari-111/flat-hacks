@@ -150,10 +150,11 @@ describe("Flat Hack 605 website", () => {
     expect(parseManualDays("")).toBeNull();
     expect(parseManualDays("-1")).toBeNull();
     expect(parseManualDays("1.5")).toBeNull();
-    expect(eventStatus(Date.parse("2026-12-21T12:00:00+05:30")).phase).toBe("applications");
-    expect(eventStatus(Date.parse("2026-12-24T12:00:00+05:30")).phase).toBe("interviews");
-    expect(eventStatus(Date.parse("2026-12-26T12:00:00+05:30")).phase).toBe("live");
-    expect(eventStatus(Date.parse("2026-12-28T12:00:00+05:30")).phase).toBe("complete");
+    expect(eventStatus(Date.parse("2027-01-01T12:00:00+05:30")).phase).toBe("applications");
+    expect(eventStatus(Date.parse("2027-01-03T12:00:00+05:30")).phase).toBe("interviews");
+    expect(eventStatus(Date.parse("2027-01-04T12:00:00+05:30")).phase).toBe("interviews");
+    expect(eventStatus(Date.parse("2027-01-09T12:00:00+05:30")).phase).toBe("live");
+    expect(eventStatus(Date.parse("2027-01-11T12:00:00+05:30")).phase).toBe("complete");
   });
 
   it("accepts only safe configured destinations", () => {

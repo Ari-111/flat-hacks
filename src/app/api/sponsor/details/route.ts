@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     replyTo: config.inbox,
     subject: "Thanks for sponsoring Flat Hack 605",
     text: [
-      "Thank you for sponsoring Flat Hack 605 (December 26–27, 2026).",
+      "Thank you for sponsoring Flat Hack 605 (January 9–10, 2027).",
       "",
       `We found a payment of ${payment.amount} USDC on Base for the ${selected.name} package.`,
       `Transaction: ${transaction}`,

@@ -8,7 +8,7 @@ export const metadata = pageMetadata("Sponsors in India", "Rupee sponsorship pac
 
 export default function IndiaSponsorsPage() {
   const email = emailHref(event.sponsorEmail) ?? emailHref(event.contactEmail);
-  return <DetailPage kicker="PARTNERS IN INDIA" title="Back Indian builders." intro="Rupee packages for brands in India, for our 36-hour build on December 26–27, 2026.">
+  return <DetailPage kicker="PARTNERS IN INDIA" title="Back Indian builders." intro="Rupee packages for brands in India, for our 36-hour build on January 9–10, 2027.">
     <section className="detail-callout"><h2>Talk to us first</h2><p>Tell us your brand, the package you like, and how you’d like to take part. We’ll confirm what’s included and how to pay in rupees. Please don’t send money before we confirm.</p><ButtonLink href={email} unavailableLabel="Sponsor inquiry link coming soon">Email the sponsor team</ButtonLink></section>
     <section><h2>Where your brand shows up</h2><ul className="sponsor-reach" aria-label="Sponsor visibility">{sponsorReach.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}</ul></section>
     <div className="sponsor-detail-grid">{indiaSponsorships.map(([name, amount, benefits]) => <article key={name}><p className="section-kicker">{name}</p><h2>{amount}</h2><p>{benefits}</p></article>)}</div>

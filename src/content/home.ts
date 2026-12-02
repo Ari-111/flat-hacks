@@ -16,17 +16,17 @@ export const challengeSteps = [
 export const selectionSteps = [
   ["Applications", "Teams submit evidence of previous work, product readiness, and a credible path to the first three customers."],
   ["Shortlisting", "Organizers review technical experience, execution capability, monetization strategy, and commitment."],
-  ["Online interviews", "Shortlisted teams join a 15–20 minute interview on December 24. Both teammates should attend."],
+  ["Online interviews", "Shortlisted teams join a 15–20 minute interview on January 3 or 4. Both teammates should attend."],
   ["Six teams", "Five teams are selected from applications and one organizer wildcard completes the room."],
   ["Confirmation", "Every selected participant accepts the final rules, filming terms, safety guidance, and payment process."],
 ] as const;
 
 export const timeline = [
-  ["Dec 23 · 11:59 PM", "Applications close. Submission is an application, not automatic registration."],
-  ["Dec 24", "Shortlisted teams attend online interviews with both teammates present."],
-  ["Dec 25", "Final selection, rules acknowledgment, and technical onboarding."],
-  ["Dec 26 · 10:00 AM", "The 36-hour build, launch, sales, and livestream window begins."],
-  ["Dec 27 · 10:00 PM", "Products, demos, revenue summaries, and final submissions are due."],
+  ["Jan 2 · 11:59 PM", "Applications close. Submission is an application, not automatic registration."],
+  ["Jan 3–4", "Shortlisted teams attend online interviews with both teammates present."],
+  ["Jan 5", "Final selection, rules acknowledgment, and technical onboarding."],
+  ["Jan 9 · 10:00 AM", "The 36-hour build, launch, sales, and livestream window begins."],
+  ["Jan 10 · 10:00 PM", "Products, demos, revenue summaries, and final submissions are due."],
 ] as const;
 
 export const deliverables = [
@@ -63,7 +63,7 @@ export const applicationSections = [
   { title: "Team information", questions: ["What is your team name?", "What are the full names and ages of both team members?", "What is the team leader’s email address and WhatsApp number?", "Which city are you applying from?", "Share both members’ GitHub, LinkedIn, portfolio, or previous project links."] },
   { title: "Experience", questions: ["What is the most technically challenging product you have built? Explain your contribution and share evidence.", "Have you launched a product for real users or generated revenue from one?", "What are the primary technical and business skills of each team member?"] },
   { title: "Product and execution", questions: ["What software or digital product are you planning to build, complete, or monetize?", "What is its current stage: new build, prototype, working MVP, or deployed but not monetized?", "Who are your target customers, and what problem does the product solve?", "How will you acquire your first three paying customers during the event?", "What is your execution plan, and what will each teammate own?"] },
-  { title: "Commitment", questions: ["Can both members attend from December 26 at 10 AM until December 27 at 10 PM?", "Can your team deliver a deployed product, validated payment flow, and self-recorded demo?", "Do you agree to the competition, livestream, payment-verification, and participation guidelines?"] },
+  { title: "Commitment", questions: ["Can both members attend from January 9 at 10 AM until January 10 at 10 PM?", "Can your team deliver a deployed product, validated payment flow, and self-recorded demo?", "Do you agree to the competition, livestream, payment-verification, and participation guidelines?"] },
 ] as const;
 
 export const faqs = [

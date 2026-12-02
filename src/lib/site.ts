@@ -21,12 +21,12 @@ export function pageMetadata(title: string, description: string, path: `/${strin
 }
 
 export const event = {
-  applicationDeadline: "2026-12-23T23:59:00+05:30",
-  interviewsStart: "2026-12-24T00:00:00+05:30",
-  onboardingStart: "2026-12-25T00:00:00+05:30",
-  eventDayStart: "2026-12-26T00:00:00+05:30",
-  startAt: "2026-12-26T10:00:00+05:30",
-  endAt: "2026-12-27T22:00:00+05:30",
+  applicationDeadline: "2027-01-02T23:59:00+05:30",
+  interviewsStart: "2027-01-03T00:00:00+05:30",
+  onboardingStart: "2027-01-05T00:00:00+05:30",
+  eventDayStart: "2027-01-09T00:00:00+05:30",
+  startAt: "2027-01-09T10:00:00+05:30",
+  endAt: "2027-01-10T22:00:00+05:30",
   applicationUrl: process.env.NEXT_PUBLIC_APPLICATION_URL ?? "",
   sponsorUrl: process.env.NEXT_PUBLIC_SPONSOR_URL ?? "",
   sponsorEmail: process.env.NEXT_PUBLIC_SPONSOR_EMAIL ?? "",
@@ -70,8 +70,8 @@ export type EventPhase = "applications" | "closed" | "interviews" | "onboarding"
 
 export function eventStatus(now: number): { phase: EventPhase; label: string; target?: string } {
   if (now < Date.parse(event.applicationDeadline)) return { phase: "applications", label: "Applications close in", target: event.applicationDeadline };
-  if (now < Date.parse(event.interviewsStart)) return { phase: "closed", label: "Applications closed · interviews December 24" };
-  if (now < Date.parse(event.onboardingStart)) return { phase: "interviews", label: "Online interviews today" };
+  if (now < Date.parse(event.interviewsStart)) return { phase: "closed", label: "Applications closed · interviews January 3–4" };
+  if (now < Date.parse(event.onboardingStart)) return { phase: "interviews", label: "Online interviews · January 3–4" };
   if (now < Date.parse(event.eventDayStart)) return { phase: "onboarding", label: "Final team onboarding" };
   if (now < Date.parse(event.startAt)) return { phase: "upcoming", label: "The hackathon begins in", target: event.startAt };
   if (now < Date.parse(event.endAt)) return { phase: "live", label: "Flat Hack 605 is live now" };
