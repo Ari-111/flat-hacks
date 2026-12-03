@@ -36,14 +36,14 @@ describe("Flat Hack 605 website", () => {
     expect(screen.getByAltText(/exterior view near the flat 605 event venue/i)).toHaveAttribute("src", "/assets/flat-605-exterior.webp");
     expect(screen.getAllByText("Application link coming soon")[0]).toHaveAttribute("aria-disabled", "true");
     const socialNavigation = within(screen.getByRole("navigation", { name: "Official social links" }));
-    expect(socialNavigation.getByRole("link", { name: /instagram/i })).toHaveAttribute(
-      "href",
-      "https://www.instagram.com/moneybhai.hq/",
-    );
-    expect(socialNavigation.getByRole("link", { name: /^x/i })).toHaveAttribute(
-      "href",
-      "https://x.com/askmoneybhai",
-    );
+    [
+      ["FlatHack Instagram ↗", "https://www.instagram.com/flathack.space/"],
+      ["Money Boyz Instagram ↗", "https://www.instagram.com/moneyy.boyzz/"],
+      ["FlatHack X ↗", "https://x.com/flathacks605"],
+      ["FlatHack YouTube ↗", "https://www.youtube.com/@FlatHacks605"],
+    ].forEach(([name, href]) => {
+      expect(socialNavigation.getByRole("link", { name })).toHaveAttribute("href", href);
+    });
     expect(screen.getByRole("link", { name: "Join the WhatsApp group" })).toHaveAttribute(
       "href",
       "https://chat.whatsapp.com/IQ1o1caoasrItIlFKatF1h",

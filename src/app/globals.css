@@ -1640,7 +1640,6 @@ footer {
 .sponsors__links .text-link { margin-top: 0; }
 
 .register-actions { display: flex; align-items: flex-end; flex-direction: column; gap: 1rem; }
-.site-footer__socials { text-transform: capitalize; }
 .site-footer__primary.is-disabled { opacity: .82; }
 
 .detail-page .site-header { position: absolute; }

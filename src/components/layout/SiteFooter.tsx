@@ -15,8 +15,8 @@ export function SiteFooter() {
   const sponsorEmail = emailHref(event.sponsorEmail) ?? emailHref(event.contactEmail);
   const contact = emailHref(event.contactEmail);
   const whatsapp = externalHref(event.whatsappGroup);
-  const socials = Object.entries(event.socials)
-    .map(([label, url]) => [label, externalHref(url)] as const)
+  const socials = event.socials
+    .map(({ label, url }): readonly [string, string | null] => [label, externalHref(url)])
     .filter((entry): entry is readonly [string, string] => Boolean(entry[1]));
 
   return (
@@ -32,7 +32,7 @@ export function SiteFooter() {
           {routeLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           {contact && <a href={contact}>Contact organizers</a>}
         </nav>
-        {socials.length > 0 && <nav className="site-footer__socials" aria-label="Official social links"><p className="site-footer__label">FOLLOW</p>{socials.map(([label, href]) => <a href={href} key={label} target="_blank" rel="noopener noreferrer">{label === "x" ? "X" : label} ↗</a>)}</nav>}
+        {socials.length > 0 && <nav className="site-footer__socials" aria-label="Official social links"><p className="site-footer__label">FOLLOW</p>{socials.map(([label, href]) => <a href={href} key={label} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}</nav>}
         <div className="site-footer__action">
           <p className="site-footer__label">BUILD. LAUNCH. EARN.</p>
           {application ? <a className="site-footer__primary" href={application} target="_blank" rel="noopener noreferrer">Apply to Flat Hack 605 ↗</a> : <Link className="site-footer__primary is-disabled" href="/apply">Read the application guide →</Link>}

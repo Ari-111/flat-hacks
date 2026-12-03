@@ -35,12 +35,12 @@ export const event = {
   // Paste the share link of the Airtable sponsor form here to show it on /sponsors/pay.
   airtableSponsorForm: "https://airtable.com/appcAEcGTbgpsReKA/pagrxgQ1mazMxZtom/form" as string,
   whatsappGroup: "https://chat.whatsapp.com/IQ1o1caoasrItIlFKatF1h",
-  socials: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/moneybhai.hq/",
-    x: process.env.NEXT_PUBLIC_X_URL || "https://x.com/askmoneybhai",
-    youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "",
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
-  },
+  socials: [
+    { label: "FlatHack Instagram", url: "https://www.instagram.com/flathack.space/" },
+    { label: "Money Boyz Instagram", url: "https://www.instagram.com/moneyy.boyzz/" },
+    { label: "FlatHack X", url: "https://x.com/flathacks605" },
+    { label: "FlatHack YouTube", url: "https://www.youtube.com/@FlatHacks605" },
+  ],
 } as const;
 
 export function externalHref(url: string): string | null {
