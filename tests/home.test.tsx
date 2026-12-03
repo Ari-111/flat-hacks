@@ -44,6 +44,10 @@ describe("Flat Hack 605 website", () => {
       "href",
       "https://x.com/askmoneybhai",
     );
+    expect(screen.getByRole("link", { name: "Join the WhatsApp group" })).toHaveAttribute(
+      "href",
+      "https://chat.whatsapp.com/IQ1o1caoasrItIlFKatF1h",
+    );
     expect(container.textContent).not.toMatch(/Flat Hack 604|Contra Labs/i);
   });
 

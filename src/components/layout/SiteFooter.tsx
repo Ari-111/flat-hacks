@@ -14,6 +14,7 @@ export function SiteFooter() {
   const sponsor = externalHref(event.sponsorUrl);
   const sponsorEmail = emailHref(event.sponsorEmail) ?? emailHref(event.contactEmail);
   const contact = emailHref(event.contactEmail);
+  const whatsapp = externalHref(event.whatsappGroup);
   const socials = Object.entries(event.socials)
     .map(([label, url]) => [label, externalHref(url)] as const)
     .filter((entry): entry is readonly [string, string] => Boolean(entry[1]));
@@ -35,6 +36,7 @@ export function SiteFooter() {
         <div className="site-footer__action">
           <p className="site-footer__label">BUILD. LAUNCH. EARN.</p>
           {application ? <a className="site-footer__primary" href={application} target="_blank" rel="noopener noreferrer">Apply to Flat Hack 605 ↗</a> : <Link className="site-footer__primary is-disabled" href="/apply">Read the application guide →</Link>}
+          {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer">Join the WhatsApp group ↗</a>}
           {sponsor ? <a className="site-footer__secondary" href={sponsor} target="_blank" rel="noopener noreferrer">Become a founding sponsor ↗</a> : <Link className="site-footer__secondary" href="/sponsors">Explore sponsorship</Link>}
           {sponsorEmail && <a href={sponsorEmail}>Email the sponsor team</a>}
         </div>

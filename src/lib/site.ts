@@ -34,6 +34,7 @@ export const event = {
   contactEmail: "flathacks605@gmail.com",
   // Paste the share link of the Airtable sponsor form here to show it on /sponsors/pay.
   airtableSponsorForm: "https://airtable.com/appcAEcGTbgpsReKA/pagrxgQ1mazMxZtom/form" as string,
+  whatsappGroup: "https://chat.whatsapp.com/IQ1o1caoasrItIlFKatF1h",
   socials: {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/moneybhai.hq/",
     x: process.env.NEXT_PUBLIC_X_URL || "https://x.com/askmoneybhai",

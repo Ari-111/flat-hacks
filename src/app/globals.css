@@ -1715,6 +1715,8 @@ footer {
   .selection-path li { border-bottom: 1px solid var(--line); }
   .selection-path li:last-child { grid-column: 1 / -1; }
   .pay-panel, .pay-spots { grid-template-columns: 1fr; }
+  .register-bottom { align-items: stretch; flex-direction: column; }
+  .register-actions { align-items: flex-start; }
   .site-footer__bottom { flex-wrap: wrap; }
 }
 
