@@ -29,6 +29,10 @@ describe("Flat Hack 605 website", () => {
     const { container } = render(<Home />);
 
     expect(screen.getByRole("heading", { level: 1, name: /36 hours.*one flat/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /watch the launch/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /play flat hack: first team to \$100 wins the gpu/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /flat hack poster/i })).toHaveAttribute("href", "https://www.instagram.com/flathack.space/p/DgvALlFM9aX/");
+    expect(screen.getByRole("button", { name: /play the flat is ready/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /can you make something people will pay for/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /first to.*\$100 wins/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /experienced builders.*two people per team/i })).toBeInTheDocument();

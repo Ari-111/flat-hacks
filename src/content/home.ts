@@ -1,9 +1,24 @@
 export const navigation = [
   { href: "#challenge", label: "Challenge" },
+  { href: "#film", label: "Film" },
   { href: "#apply", label: "Apply" },
   { href: "#timeline", label: "Timeline" },
   { href: "#sponsors", label: "Sponsors" },
   { href: "#faq", label: "FAQ" },
+] as const;
+
+export const launchFilm = {
+  id: "Gdtd_idlfUI",
+  title: "Flat Hack: first team to $100 wins the GPU",
+} as const;
+
+export const socialReels = [
+  { id: "g2PsBYfdgNI", title: "The countdown to Flat Hack is on" },
+  { id: "mjytR9t3te4", title: "Make your first internet dollar" },
+  { id: "avLNgKNKZPE", title: "The flat is ready" },
+  { id: "9HoCjUvTtbc", title: "33 days left" },
+  { id: "D7oX0ThRiQk", title: "36 days left" },
+  { id: "qgnMyTglRhg", title: "Make your first internet dollar" },
 ] as const;
 
 export const challengeSteps = [
