@@ -27,7 +27,7 @@ export const event = {
   eventDayStart: "2027-01-09T00:00:00+05:30",
   startAt: "2027-01-09T10:00:00+05:30",
   endAt: "2027-01-10T22:00:00+05:30",
-  applicationUrl: process.env.NEXT_PUBLIC_APPLICATION_URL ?? "",
+  applicationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSew8E_r6dVWRXDivq7UbVaN1POJKsLHOlgnjsDjAD7ZxPS10w/viewform",
   sponsorUrl: process.env.NEXT_PUBLIC_SPONSOR_URL ?? "",
   sponsorEmail: process.env.NEXT_PUBLIC_SPONSOR_EMAIL ?? "",
   livestreamUrl: process.env.NEXT_PUBLIC_LIVESTREAM_URL ?? "",

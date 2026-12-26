@@ -1630,23 +1630,18 @@ footer {
 .launch-studio__links { display: flex; gap: 1.4rem; }
 .launch-studio__links a { text-decoration: underline; text-underline-offset: .3em; }
 .launch-studio__stage { display: grid; grid-template-columns: .92fr 1.2fr; gap: clamp(1rem, 2vw, 1.5rem); align-items: center; margin-top: clamp(2rem, 4vw, 3.5rem); }
-.launch-poster, .launch-frame, .reel-frame { position: relative; overflow: hidden; background: #111; }
-.launch-poster img, .launch-frame img, .reel-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.launch-poster, .launch-frame { position: relative; overflow: hidden; background: #111; }
+.launch-poster img, .launch-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .launch-poster { aspect-ratio: 1; }
 .launch-frame { aspect-ratio: 16 / 9; }
 .launch-frame.is-playing { aspect-ratio: 9 / 16; width: min(100%, 22rem); margin-inline: auto; }
 .launch-frame img { object-position: center 47%; }
-.reel-frame { aspect-ratio: 9 / 16; }
-.launch-frame iframe, .reel-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.launch-frame button, .reel-frame button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #111; cursor: pointer; }
-.launch-frame button img, .reel-frame button img { position: absolute; inset: 0; }
+.launch-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.launch-frame button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #111; cursor: pointer; }
+.launch-frame button img { position: absolute; inset: 0; }
 .play-mark { position: absolute; left: 1rem; bottom: 1rem; z-index: 1; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #f6f3ec; box-shadow: 0 10px 30px rgba(0, 0, 0, .28); }
 .play-mark::before { content: ""; position: absolute; left: 1.22rem; top: 1.05rem; border-style: solid; border-width: .58rem 0 .58rem .95rem; border-color: transparent transparent transparent #141413; }
 .launch-caption { margin: .75rem 0 0; max-width: 22rem; font-size: .95rem; line-height: 1.35; }
-.launch-studio__rail-label { margin: clamp(2.5rem, 5vw, 4rem) 0 1rem; }
-.reel-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(11rem, 13.5rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .4rem; }
-.reel-card { scroll-snap-align: start; }
-.reel-card .launch-caption { max-width: none; }
 .sponsors .section-heading .large-copy { margin: 2rem 0 0; font-size: clamp(1.35rem, 2vw, 2rem); }
 .sponsor-reach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.7rem; margin: 0 0 3rem; padding: 0; list-style: none; }
 .sponsor-reach li { padding-top: 1.2rem; border-top: 1px solid var(--line); }

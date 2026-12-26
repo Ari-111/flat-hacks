@@ -12,15 +12,6 @@ export const launchFilm = {
   title: "Flat Hack: first team to $100 wins the GPU",
 } as const;
 
-export const socialReels = [
-  { id: "g2PsBYfdgNI", title: "The countdown to Flat Hack is on" },
-  { id: "mjytR9t3te4", title: "Make your first internet dollar" },
-  { id: "avLNgKNKZPE", title: "The flat is ready" },
-  { id: "9HoCjUvTtbc", title: "33 days left" },
-  { id: "D7oX0ThRiQk", title: "36 days left" },
-  { id: "qgnMyTglRhg", title: "Make your first internet dollar" },
-] as const;
-
 export const challengeSteps = [
   { number: "01", title: "Build", prompt: "Ship a real software or digital product within the 36-hour competition window.", copy: "Start from a new idea, an unfinished prototype, or a deployed product that has never generated revenue." },
   { number: "02", title: "Launch", prompt: "Put the product in front of real customers instead of waiting for a judging room.", copy: "Deploy it, explain the problem clearly, integrate the approved payment flow, and start acquiring customers." },

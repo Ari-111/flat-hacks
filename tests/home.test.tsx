@@ -32,13 +32,18 @@ describe("Flat Hack 605 website", () => {
     expect(screen.getByRole("heading", { name: /watch the launch/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /play flat hack: first team to \$100 wins the gpu/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /flat hack poster/i })).toHaveAttribute("href", "https://www.instagram.com/flathack.space/p/DgvALlFM9aX/");
-    expect(screen.getByRole("button", { name: /play the flat is ready/i })).toBeInTheDocument();
+    expect(screen.queryByText("Reels")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /play the flat is ready/i })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /can you make something people will pay for/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /first to.*\$100 wins/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /experienced builders.*two people per team/i })).toBeInTheDocument();
     expect(screen.getByAltText(/shared worktable inside flat 605/i)).toHaveAttribute("src", "/assets/flat-605-worktable.webp");
     expect(screen.getByAltText(/exterior view near the flat 605 event venue/i)).toHaveAttribute("src", "/assets/flat-605-exterior.webp");
-    expect(screen.getAllByText("Application link coming soon")[0]).toHaveAttribute("aria-disabled", "true");
+    expect(screen.queryByText("Application link coming soon")).not.toBeInTheDocument();
+    expect(within(screen.getByRole("contentinfo")).getByRole("link", { name: /apply/i })).toHaveAttribute(
+      "href",
+      "https://docs.google.com/forms/d/e/1FAIpQLSew8E_r6dVWRXDivq7UbVaN1POJKsLHOlgnjsDjAD7ZxPS10w/viewform",
+    );
     const socialNavigation = within(screen.getByRole("navigation", { name: "Official social links" }));
     [
       ["FlatHack Instagram ↗", "https://www.instagram.com/flathack.space/"],
